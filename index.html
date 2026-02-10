@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Juego ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+.container {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 30px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 1.2s ease;
+}
+
+h1, h2 {
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 40px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #ff416c;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #ffe0e8;
+}
+
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    animation: float 6s linear infinite;
+    font-size: 20px;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container" id="game">
+    <h1>Hola amor ❤️</h1>
+    <p>Te hice este pequeño juego…<br>solo para ti</p>
+    <button onclick="startGame()">Empezar 💕</button>
+</div>
+
+<script>
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    document.getElementById('hearts').appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 500);
+
+function startGame() {
+    document.getElementById("game").innerHTML = `
+        <h2>Pregunta 1 💭</h2>
+        <p>¿Qué soy para ti?</p>
+        <button onclick="next()">El amor de mi vida ❤️</button>
+        <button onclick="wrong()">Solo alguien 😜</button>
+    `;
+}
+
+function next() {
+    document.getElementById("game").innerHTML = `
+        <h2>Pregunta 2 💞</h2>
+        <p>¿Qué quiero contigo?</p>
+        <button onclick="final()">Un futuro juntos 💍</button>
+        <button onclick="final()">Todo contigo 🥰</button>
+    `;
+}
+
+function wrong() {
+    alert("Mmm… esa respuesta no 😏 pero igual te amo");
+}
+
+function final() {
+    document.getElementById("game").innerHTML = `
+        <h1>Te amo ❤️</h1>
+        <p>No es un juego…<br>es lo que siento por ti</p>
+        <p>Gracias por hacer mi vida más bonita ✨</p>
+        <button onclick="restart()">Volver a jugar 🔁</button>
+    `;
+}
+
+function restart() {
+    location.reload();
+}
+</script>
+
+</body>
+</html>
